@@ -1,7 +1,7 @@
 " File: spirv.vim
 " Author: Kenneth Benzie (Benie) <k.benzie83@gmail.com>
 " Description: Vim syntax file for the Khronos Group's SPIR-V standard.
-" Last Modified: November 21, 2026
+" Last Modified: November 26, 2026
 
 " Don't load the sytnax multiple times
 if exists('b:current_syntax')
@@ -93,21 +93,27 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ Rg16f R11fG11fB10f R16f Rgba16 Rgb10A2 Rg16 Rg8 R16 R8 Rgba16Snorm Rg16Snorm
 \ Rg8Snorm R16Snorm R8Snorm Rgba32i Rgba16i Rgba8i R32i Rg32i Rg16i Rg8i R16i
 \ R8i Rgba32ui Rgba16ui Rgba8ui R32ui Rgb10a2ui Rg32ui Rg16ui Rg8ui R16ui R8ui
-\ R64ui R64i R A RG RA RGB RGBA BGRA ARGB Intensity Luminance Rx RGx RGBx Depth
-\ DepthStencil sRGB sRGBx sRGBA sBGRA ABGR SnormInt8 SnormInt16 UnormInt8
-\ UnormInt16 UnormShort565 UnormShort555 UnormInt101010 SignedInt8 SignedInt16
-\ SignedInt32 UnsignedInt8 UnsignedInt16 UnsignedInt32 HalfFloat Float
-\ UnormInt24 UnormInt101010_2 UnormInt10X6EXT UnsignedIntRaw10EXT
-\ UnsignedIntRaw12EXT UnormInt2_101010EXT UnsignedInt10X6EXT UnsignedInt12X4EXT
-\ UnsignedInt14X2EXT UnormInt12X4EXT UnormInt14X2EXT RTE RTZ RTP RTN Preserve
-\ FlushToZero TRN TRN_ZERO RND RND_ZERO RND_INF RND_MIN_INF RND_CONV
-\ RND_CONV_ODD IEEE ALT WRAP SAT SAT_ZERO SAT_SYM Export Import LinkOnceODR
-\ WeakAMD ReadOnly WriteOnly ReadWrite NoneINTEL ReadINTEL WriteINTEL
-\ ReadWriteINTEL Zext Sext ByVal Sret NoAlias NoCapture NoWrite NoReadWrite
-\ RuntimeAlignedALTERA RelaxedPrecision SpecId Block BufferBlock RowMajor
-\ ColMajor ArrayStride MatrixStride GLSLShared GLSLPacked CPacked BuiltIn
-\ NoPerspective Flat Patch Centroid Invariant Restrict Aliased Constant Coherent
-\ NonWritable NonReadable UniformId SaturatedConversion Stream Location
+\ R64ui R64i NV12QCOM NV12YQCOM NV12UVQCOM P010QCOM P010YQCOM P010UVQCOM
+\ TP10QCOM TP10YQCOM TP10UVQCOM UNORM_MIPI10QCOM UNORM_MIPI12QCOM
+\ UNSIGNED_MIPI10QCOM UNSIGNED_MIPI12QCOM CompressedRGBAQCOM CompressedRGBxQCOM
+\ CompressedNV12QCOM CompressedNV12YQCOM CompressedNV12UVQCOM CompressedP010QCOM
+\ CompressedP010YQCOM CompressedP010UVQCOM CompressedTP10QCOM
+\ CompressedTP10YQCOM CompressedTP10UVQCOM CompressedNV124RQCOM
+\ CompressedNV124RYQCOM CompressedNV124RUVQCOM R A RG RA RGB RGBA BGRA ARGB
+\ Intensity Luminance Rx RGx RGBx Depth DepthStencil sRGB sRGBx sRGBA sBGRA ABGR
+\ SnormInt8 SnormInt16 UnormInt8 UnormInt16 UnormShort565 UnormShort555
+\ UnormInt101010 SignedInt8 SignedInt16 SignedInt32 UnsignedInt8 UnsignedInt16
+\ UnsignedInt32 HalfFloat Float UnormInt24 UnormInt101010_2 UnormInt10X6EXT
+\ UnsignedIntRaw10EXT UnsignedIntRaw12EXT UnormInt2_101010EXT UnsignedInt10X6EXT
+\ UnsignedInt12X4EXT UnsignedInt14X2EXT UnormInt12X4EXT UnormInt14X2EXT RTE RTZ
+\ RTP RTN Preserve FlushToZero TRN TRN_ZERO RND RND_ZERO RND_INF RND_MIN_INF
+\ RND_CONV RND_CONV_ODD IEEE ALT WRAP SAT SAT_ZERO SAT_SYM Export Import
+\ LinkOnceODR WeakAMD ReadOnly WriteOnly ReadWrite NoneINTEL ReadINTEL
+\ WriteINTEL ReadWriteINTEL Zext Sext ByVal Sret NoAlias NoCapture NoWrite
+\ NoReadWrite RuntimeAlignedALTERA RelaxedPrecision SpecId Block BufferBlock
+\ RowMajor ColMajor ArrayStride MatrixStride GLSLShared GLSLPacked CPacked
+\ BuiltIn NoPerspective Flat Patch Centroid Invariant Restrict Aliased Constant
+\ Coherent NonWritable NonReadable UniformId SaturatedConversion Stream Location
 \ Component Index Binding DescriptorSet XfbBuffer XfbStride FuncParamAttr
 \ FPRoundingMode FPFastMathMode LinkageAttributes NoContraction
 \ InputAttachmentIndex Alignment MaxByteOffset AlignmentId MaxByteOffsetId
@@ -206,10 +212,10 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ RayQueryKHR UntypedPointersKHR RayTraversalPrimitiveCullingKHR RayTracingKHR
 \ TextureSampleWeightedQCOM TextureBoxFilterQCOM TextureBlockMatchQCOM
 \ TileShadingQCOM CooperativeMatrixConversionQCOM TextureBlockMatch2QCOM
-\ BFloat16MulAddQCOM SubgroupSizeQCOM ImageGatherLinearQCOM
-\ ImageGatherExtendedModesQCOM Float16ImageAMD ImageGatherBiasLodAMD
-\ FragmentMaskAMD StencilExportEXT ImageReadWriteLodAMD Int64ImageEXT
-\ ShaderClockKHR ShaderEnqueueAMDX QuadControlKHR Int4TypeINTEL
+\ BFloat16MulAddQCOM SubgroupSizeQCOM VectorImageOperationsQCOM
+\ ImageGatherLinearQCOM ImageGatherExtendedModesQCOM Float16ImageAMD
+\ ImageGatherBiasLodAMD FragmentMaskAMD StencilExportEXT ImageReadWriteLodAMD
+\ Int64ImageEXT ShaderClockKHR ShaderEnqueueAMDX QuadControlKHR Int4TypeINTEL
 \ Int4CooperativeMatrixINTEL BFloat16TypeKHR BFloat16DotProductKHR
 \ BFloat16CooperativeMatrixKHR AbortKHR DescriptorHeapEXT ConstantDataKHR
 \ PoisonFreezeKHR WeakLinkageAMD RayTracingMultiLevelAccelerationStructureAMDX
@@ -266,6 +272,7 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ TaskSequenceALTERA FPMaxErrorINTEL FPGALatencyControlALTERA
 \ FPGAArgumentInterfacesALTERA DeviceBarrierINTEL GlobalVariableHostAccessINTEL
 \ GlobalVariableFPGADecorationsALTERA SubgroupBitcastShuffleINTEL
+\ Float8MatrixMultiplyAccumulateINTEL Float4MatrixMultiplyAccumulateINTEL
 \ FloatConversionsFToFINTEL FloatConversionsFToSINTEL
 \ SubgroupBufferPrefetchINTEL BFloat16ArithmeticEXT Subgroup2DBlockIOINTEL
 \ Subgroup2DBlockTransformINTEL Subgroup2DBlockTransposeINTEL
@@ -294,14 +301,19 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ MatrixAPackedInt8INTEL MatrixBPackedInt8INTEL MatrixAPackedInt4INTEL
 \ MatrixBPackedInt4INTEL MatrixATF32INTEL MatrixBTF32INTEL
 \ MatrixAPackedFloat16INTEL MatrixBPackedFloat16INTEL MatrixAPackedBFloat16INTEL
-\ MatrixBPackedBFloat16INTEL BFloat16KHR Float8E4M3EXT Float8E5M2EXT
+\ MatrixBPackedBFloat16INTEL MatrixAPackedFloat8E4M3INTEL
+\ MatrixBPackedFloat8E4M3INTEL MatrixAPackedFloat8E5M2INTEL
+\ MatrixBPackedFloat8E5M2INTEL MatrixAPackedFloat4E2M1INTEL
+\ MatrixBPackedFloat4E2M1INTEL BFloat16KHR Float8E4M3EXT Float8E5M2EXT
 \ Float6E2M3EXT Float6E3M2EXT Float4E2M1EXT RowMajorNV ColumnMajorNV
 \ InferencingOptimalNV TrainingOptimalNV Float16NV Float32NV Float64NV
 \ SignedInt8NV SignedInt16NV SignedInt32NV SignedInt64NV UnsignedInt8NV
 \ UnsignedInt16NV UnsignedInt32NV UnsignedInt64NV SignedInt8PackedNV
 \ UnsignedInt8PackedNV FloatE4M3NV FloatE5M2NV Gather4x1QCOM GatherDQCOM
-\ GatherH2QCOM GatherV2QCOM NoneARM NontemporalARM OutOfBoundsValueARM
-\ MakeElementAvailableARM MakeElementVisibleARM NonPrivateElementARM
+\ GatherH2QCOM GatherV2QCOM AccessShape2x1QCOM AccessShape3x1QCOM
+\ AccessShape4x1QCOM AccessShape2x2QCOM NoneARM NontemporalARM
+\ OutOfBoundsValueARM MakeElementAvailableARM MakeElementVisibleARM
+\ NonPrivateElementARM
 
 " Extension keywords
 syn keyword SpirvExtension OpExtension OpExtInstImport OpExtInst
@@ -396,19 +408,20 @@ syn keyword SpirvInstruction OpNop OpUndef OpTypeReserveId OpConstantTrue
 \ OpImageBoxFilterQCOM OpImageBlockMatchSSDQCOM OpImageBlockMatchSADQCOM
 \ OpBitCastArrayQCOM OpImageBlockMatchWindowSSDQCOM
 \ OpImageBlockMatchWindowSADQCOM OpImageBlockMatchGatherSSDQCOM
-\ OpImageBlockMatchGatherSADQCOM OpBFloat16MulAddQCOM
-\ OpCompositeConstructCoopMatQCOM OpCompositeExtractCoopMatQCOM
-\ OpExtractSubArrayQCOM OpImageGatherQCOM OpGroupIAddNonUniformAMD
-\ OpGroupFAddNonUniformAMD OpGroupFMinNonUniformAMD OpGroupUMinNonUniformAMD
-\ OpGroupSMinNonUniformAMD OpGroupFMaxNonUniformAMD OpGroupUMaxNonUniformAMD
-\ OpGroupSMaxNonUniformAMD OpFragmentMaskFetchAMD OpFragmentFetchAMD
-\ OpReadClockKHR OpAllocateNodePayloadsAMDX OpEnqueueNodePayloadsAMDX
-\ OpTypeNodePayloadArrayAMDX OpFinishWritingNodePayloadAMDX
-\ OpNodePayloadArrayLengthAMDX OpIsNodePayloadValidAMDX OpConstantStringAMDX
-\ OpSpecConstantStringAMDX OpGroupNonUniformQuadAllKHR
-\ OpGroupNonUniformQuadAnyKHR OpTypeBufferEXT OpBufferPointerEXT OpAbortKHR
-\ OpUntypedImageTexelPointerEXT OpMemberDecorateIdEXT OpConstantSizeOfEXT
-\ OpConstantDataKHR OpSpecConstantDataKHR OpPoisonKHR OpFreezeKHR
+\ OpImageBlockMatchGatherSADQCOM OpBFloat16MulAddQCOM OpImageVectorReadQCOM
+\ OpImageVectorWriteQCOM OpCompositeConstructCoopMatQCOM
+\ OpCompositeExtractCoopMatQCOM OpExtractSubArrayQCOM OpImageGatherQCOM
+\ OpGroupIAddNonUniformAMD OpGroupFAddNonUniformAMD OpGroupFMinNonUniformAMD
+\ OpGroupUMinNonUniformAMD OpGroupSMinNonUniformAMD OpGroupFMaxNonUniformAMD
+\ OpGroupUMaxNonUniformAMD OpGroupSMaxNonUniformAMD OpFragmentMaskFetchAMD
+\ OpFragmentFetchAMD OpReadClockKHR OpAllocateNodePayloadsAMDX
+\ OpEnqueueNodePayloadsAMDX OpTypeNodePayloadArrayAMDX
+\ OpFinishWritingNodePayloadAMDX OpNodePayloadArrayLengthAMDX
+\ OpIsNodePayloadValidAMDX OpConstantStringAMDX OpSpecConstantStringAMDX
+\ OpGroupNonUniformQuadAllKHR OpGroupNonUniformQuadAnyKHR OpTypeBufferEXT
+\ OpBufferPointerEXT OpAbortKHR OpUntypedImageTexelPointerEXT
+\ OpMemberDecorateIdEXT OpConstantSizeOfEXT OpConstantDataKHR
+\ OpSpecConstantDataKHR OpPoisonKHR OpFreezeKHR
 \ OpGetInstanceCustomIndexAtLevelAMDX OpGetInstanceIdAtLevelAMDX
 \ OpGetObjectToWorldAtLevelAMDX OpGetWorldToObjectAtLevelAMDX
 \ OpRayQueryGetIntersectionInstanceLevelAMDX
