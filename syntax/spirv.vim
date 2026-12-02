@@ -1,7 +1,7 @@
 " File: spirv.vim
 " Author: Kenneth Benzie (Benie) <k.benzie83@gmail.com>
 " Description: Vim syntax file for the Khronos Group's SPIR-V standard.
-" Last Modified: November 26, 2026
+" Last Modified: December 02, 2026
 
 " Don't load the sytnax multiple times
 if exists('b:current_syntax')
@@ -246,12 +246,12 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ CooperativeMatrixTensorAddressingNV CooperativeMatrixBlockLoadsNV
 \ CooperativeVectorTrainingNV RayTracingClusterAccelerationStructureNV
 \ CooperativeMatrixGetCoordinateEXT TensorAddressingNV
-\ CooperativeMatrixDecodeVectorNV SubgroupShuffleINTEL
-\ SubgroupBufferBlockIOINTEL SubgroupImageBlockIOINTEL
-\ SubgroupImageMediaBlockIOINTEL RoundToInfinityINTEL FloatingPointModeINTEL
-\ IntegerFunctions2INTEL FunctionPointersINTEL IndirectReferencesINTEL AsmINTEL
-\ AtomicFloat32MinMaxEXT AtomicFloat64MinMaxEXT AtomicFloat16MinMaxEXT
-\ VectorComputeINTEL VectorAnyINTEL ExpectAssumeKHR
+\ CooperativeMatrixDecodeVectorNV CooperativeVectorEXT
+\ CooperativeVectorTrainingEXT SubgroupShuffleINTEL SubgroupBufferBlockIOINTEL
+\ SubgroupImageBlockIOINTEL SubgroupImageMediaBlockIOINTEL RoundToInfinityINTEL
+\ FloatingPointModeINTEL IntegerFunctions2INTEL FunctionPointersINTEL
+\ IndirectReferencesINTEL AsmINTEL AtomicFloat32MinMaxEXT AtomicFloat64MinMaxEXT
+\ AtomicFloat16MinMaxEXT VectorComputeINTEL VectorAnyINTEL ExpectAssumeKHR
 \ SubgroupAvcMotionEstimationINTEL SubgroupAvcMotionEstimationIntraINTEL
 \ SubgroupAvcMotionEstimationChromaINTEL VariableLengthArrayINTEL
 \ FunctionFloatControlINTEL FPGAMemoryAttributesALTERA FPFastMathModeINTEL
@@ -305,11 +305,11 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ MatrixBPackedFloat8E4M3INTEL MatrixAPackedFloat8E5M2INTEL
 \ MatrixBPackedFloat8E5M2INTEL MatrixAPackedFloat4E2M1INTEL
 \ MatrixBPackedFloat4E2M1INTEL BFloat16KHR Float8E4M3EXT Float8E5M2EXT
-\ Float6E2M3EXT Float6E3M2EXT Float4E2M1EXT RowMajorNV ColumnMajorNV
-\ InferencingOptimalNV TrainingOptimalNV Float16NV Float32NV Float64NV
-\ SignedInt8NV SignedInt16NV SignedInt32NV SignedInt64NV UnsignedInt8NV
-\ UnsignedInt16NV UnsignedInt32NV UnsignedInt64NV SignedInt8PackedNV
-\ UnsignedInt8PackedNV FloatE4M3NV FloatE5M2NV Gather4x1QCOM GatherDQCOM
+\ Float6E2M3EXT Float6E3M2EXT Float4E2M1EXT RowMajorEXT ColumnMajorEXT
+\ InferencingOptimalEXT TrainingOptimalEXT Float16EXT Float32EXT Float64EXT
+\ SignedInt8EXT SignedInt16EXT SignedInt32EXT SignedInt64EXT UnsignedInt8EXT
+\ UnsignedInt16EXT UnsignedInt32EXT UnsignedInt64EXT SignedInt8PackedEXT
+\ UnsignedInt8PackedEXT FloatE4M3EXT FloatE5M2EXT Gather4x1QCOM GatherDQCOM
 \ GatherH2QCOM GatherV2QCOM AccessShape2x1QCOM AccessShape3x1QCOM
 \ AccessShape4x1QCOM AccessShape2x2QCOM NoneARM NontemporalARM
 \ OutOfBoundsValueARM MakeElementAvailableARM MakeElementVisibleARM
@@ -483,18 +483,21 @@ syn keyword SpirvInstruction OpNop OpUndef OpTypeReserveId OpConstantTrue
 \ OpTensorLayoutSliceNV OpTensorLayoutSetClampValueNV OpCreateTensorViewNV
 \ OpTensorViewSetDimensionNV OpTensorViewSetStrideNV OpDemoteToHelperInvocation
 \ OpIsHelperInvocationEXT OpTensorViewSetClipNV OpTensorLayoutSetBlockSizeNV
-\ OpCooperativeMatrixTransposeNV OpConvertUToImageNV OpConvertUToSamplerNV
-\ OpConvertImageToUNV OpConvertSamplerToUNV OpConvertUToSampledImageNV
-\ OpConvertSampledImageToUNV OpSamplerImageAddressingModeNV OpRawAccessChainNV
+\ OpTypeCooperativeVectorMatrixEXT OpCooperativeMatrixTransposeNV
+\ OpConvertUToImageNV OpConvertUToSamplerNV OpConvertImageToUNV
+\ OpConvertSamplerToUNV OpConvertUToSampledImageNV OpConvertSampledImageToUNV
+\ OpSamplerImageAddressingModeNV OpRawAccessChainNV
 \ OpRayQueryGetIntersectionSpherePositionNV
 \ OpRayQueryGetIntersectionSphereRadiusNV
 \ OpRayQueryGetIntersectionLSSPositionsNV OpRayQueryGetIntersectionLSSRadiiNV
 \ OpRayQueryGetIntersectionLSSHitValueNV OpHitObjectGetSpherePositionNV
 \ OpHitObjectGetSphereRadiusNV OpHitObjectGetLSSPositionsNV
 \ OpHitObjectGetLSSRadiiNV OpHitObjectIsSphereHitNV OpHitObjectIsLSSHitNV
-\ OpRayQueryIsSphereHitNV OpRayQueryIsLSSHitNV OpSubgroupShuffleINTEL
-\ OpSubgroupShuffleDownINTEL OpSubgroupShuffleUpINTEL OpSubgroupShuffleXorINTEL
-\ OpSubgroupBlockReadINTEL OpSubgroupBlockWriteINTEL
+\ OpRayQueryIsSphereHitNV OpRayQueryIsLSSHitNV OpCooperativeVectorMatrixLoadEXT
+\ OpCooperativeVectorMatrixMulEXT OpCooperativeVectorMatrixMulAddEXT
+\ OpCooperativeVectorOuterProductEXT OpCooperativeVectorMatrixAccumulateEXT
+\ OpSubgroupShuffleINTEL OpSubgroupShuffleDownINTEL OpSubgroupShuffleUpINTEL
+\ OpSubgroupShuffleXorINTEL OpSubgroupBlockReadINTEL OpSubgroupBlockWriteINTEL
 \ OpSubgroupImageBlockReadINTEL OpSubgroupImageBlockWriteINTEL
 \ OpSubgroupImageMediaBlockReadINTEL OpSubgroupImageMediaBlockWriteINTEL
 \ OpUCountLeadingZerosINTEL OpUCountTrailingZerosINTEL OpAbsISubINTEL
