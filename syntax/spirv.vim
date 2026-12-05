@@ -1,7 +1,7 @@
 " File: spirv.vim
 " Author: Kenneth Benzie (Benie) <k.benzie83@gmail.com>
 " Description: Vim syntax file for the Khronos Group's SPIR-V standard.
-" Last Modified: December 02, 2026
+" Last Modified: December 05, 2026
 
 " Don't load the sytnax multiple times
 if exists('b:current_syntax')
@@ -75,17 +75,17 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ OutputTrianglesEXT PixelInterlockOrderedEXT PixelInterlockUnorderedEXT
 \ SampleInterlockOrderedEXT SampleInterlockUnorderedEXT
 \ ShadingRateInterlockOrderedEXT ShadingRateInterlockUnorderedEXT
-\ Shader64BitIndexingEXT SharedLocalMemorySizeINTEL RoundingModeRTPINTEL
-\ RoundingModeRTNINTEL FloatingPointModeALTINTEL FloatingPointModeIEEEINTEL
-\ MaxWorkgroupSizeINTEL MaxWorkDimINTEL NoGlobalOffsetINTEL
-\ NumSIMDWorkitemsINTEL SchedulerTargetFmaxMhzINTEL MaximallyReconvergesKHR
-\ FPFastMathDefault OpacityMicromapIdKHR StreamingInterfaceINTEL
-\ RegisterMapInterfaceINTEL NamedBarrierCountINTEL MaximumRegistersINTEL
-\ MaximumRegistersIdINTEL NamedMaximumRegistersINTEL UniformConstant Input
-\ Uniform Output Workgroup CrossWorkgroup Private Function Generic PushConstant
-\ AtomicCounter Image StorageBuffer TileImageEXT TileAttachmentQCOM
-\ NodePayloadAMDX CallableDataKHR IncomingCallableDataKHR RayPayloadKHR
-\ HitAttributeKHR IncomingRayPayloadKHR ShaderRecordBufferKHR
+\ Shader64BitIndexingEXT EarlyAndLateFragmentTestsEXT SharedLocalMemorySizeINTEL
+\ RoundingModeRTPINTEL RoundingModeRTNINTEL FloatingPointModeALTINTEL
+\ FloatingPointModeIEEEINTEL MaxWorkgroupSizeINTEL MaxWorkDimINTEL
+\ NoGlobalOffsetINTEL NumSIMDWorkitemsINTEL SchedulerTargetFmaxMhzINTEL
+\ MaximallyReconvergesKHR FPFastMathDefault OpacityMicromapIdKHR
+\ StreamingInterfaceINTEL RegisterMapInterfaceINTEL NamedBarrierCountINTEL
+\ MaximumRegistersINTEL MaximumRegistersIdINTEL NamedMaximumRegistersINTEL
+\ UniformConstant Input Uniform Output Workgroup CrossWorkgroup Private Function
+\ Generic PushConstant AtomicCounter Image StorageBuffer TileImageEXT
+\ TileAttachmentQCOM NodePayloadAMDX CallableDataKHR IncomingCallableDataKHR
+\ RayPayloadKHR HitAttributeKHR IncomingRayPayloadKHR ShaderRecordBufferKHR
 \ PhysicalStorageBuffer HitObjectAttributeNV TaskPayloadWorkgroupEXT
 \ HitObjectAttributeEXT CodeSectionINTEL DeviceOnlyALTERA HostOnlyALTERA 1D 2D
 \ 3D Cube Rect Buffer SubpassData TileImageDataEXT ClampToEdge Clamp Repeat
@@ -246,12 +246,13 @@ syn keyword SpirvEnumerant None Bias Lod Grad ConstOffset Offset ConstOffsets
 \ CooperativeMatrixTensorAddressingNV CooperativeMatrixBlockLoadsNV
 \ CooperativeVectorTrainingNV RayTracingClusterAccelerationStructureNV
 \ CooperativeMatrixGetCoordinateEXT TensorAddressingNV
-\ CooperativeMatrixDecodeVectorNV CooperativeVectorEXT
-\ CooperativeVectorTrainingEXT SubgroupShuffleINTEL SubgroupBufferBlockIOINTEL
-\ SubgroupImageBlockIOINTEL SubgroupImageMediaBlockIOINTEL RoundToInfinityINTEL
-\ FloatingPointModeINTEL IntegerFunctions2INTEL FunctionPointersINTEL
-\ IndirectReferencesINTEL AsmINTEL AtomicFloat32MinMaxEXT AtomicFloat64MinMaxEXT
-\ AtomicFloat16MinMaxEXT VectorComputeINTEL VectorAnyINTEL ExpectAssumeKHR
+\ CooperativeMatrixDecodeVectorNV ShaderEarlyAndLateFragmentTestsEXT
+\ CooperativeVectorEXT CooperativeVectorTrainingEXT SubgroupShuffleINTEL
+\ SubgroupBufferBlockIOINTEL SubgroupImageBlockIOINTEL
+\ SubgroupImageMediaBlockIOINTEL RoundToInfinityINTEL FloatingPointModeINTEL
+\ IntegerFunctions2INTEL FunctionPointersINTEL IndirectReferencesINTEL AsmINTEL
+\ AtomicFloat32MinMaxEXT AtomicFloat64MinMaxEXT AtomicFloat16MinMaxEXT
+\ VectorComputeINTEL VectorAnyINTEL ExpectAssumeKHR
 \ SubgroupAvcMotionEstimationINTEL SubgroupAvcMotionEstimationIntraINTEL
 \ SubgroupAvcMotionEstimationChromaINTEL VariableLengthArrayINTEL
 \ FunctionFloatControlINTEL FPGAMemoryAttributesALTERA FPFastMathModeINTEL
